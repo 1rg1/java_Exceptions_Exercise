@@ -83,8 +83,10 @@ void main() {
     try {
         System.out.println("Enter the count of numbers: ");
         int count = sc.nextInt();
-        if (count <= 0)
-            throw new IllegalArgumentException("Count must be greater than zero");
+        if (count < 0)
+            throw new IllegalArgumentException("Invalid count");
+        if (count == 0)
+            throw new ArithmeticException("Cannot divide by zero");
 
         double sum = 0;
 
@@ -98,6 +100,8 @@ void main() {
         System.out.println("Invalid input");
         sc.nextLine();
     } catch (IllegalArgumentException e) {
+        System.out.println(e.getMessage());
+    } catch (ArithmeticException e) {
         System.out.println(e.getMessage());
     } catch (Exception e) {
         System.out.println(e.getMessage());
@@ -247,7 +251,7 @@ void main() {
         System.out.println("Input seconds: ");
         int secs = sc.nextInt();
         if (secs < 0)
-            throw new IllegalArgumentException("Seconds cannot be negative");
+            throw new IllegalArgumentException("Invalid seconds");
         int hours = secs / 3600;
         int min = secs % 3600 / 60;
         int sec = secs % 60;
@@ -317,8 +321,6 @@ void main() {
         try {
             System.out.println("Enter the number or -1 to stop:");
             num = sc.nextInt();
-            if(num == -1 && con_p == 0 && con_0 == 0 && con_n == 0 )
-                throw new IllegalArgumentException("No numbers entered");
             if (num > 0) {
                 con_p++;
                 total += num;
@@ -333,8 +335,6 @@ void main() {
         } catch (InputMismatchException e) {
             System.out.println("Invalid input");
             sc.nextLine();
-        }catch (IllegalArgumentException e) {
-            System.out.println(e.getMessage());
         } catch (Exception e) {
             System.out.println(e.getMessage());
         }
